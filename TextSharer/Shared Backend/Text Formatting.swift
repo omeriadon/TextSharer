@@ -17,15 +17,15 @@ let newYorkFont = UIFont(descriptor: UIFontDescriptor.preferredFontDescriptor(wi
 
 // Font attributes
 @MainActor let bodyAttributes: [NSAttributedString.Key: Any] = [
-    .font: bodyFont
+    .font: bodyFont,
 ]
 
 @MainActor let headerAttributes: [NSAttributedString.Key: Any] = [
-    .font: headerFont
+    .font: headerFont,
 ]
 
 @MainActor let subtitleAttributes: [NSAttributedString.Key: Any] = [
-    .font: subtitleFont
+    .font: subtitleFont,
 ]
 
 @MainActor let monoAttributes: [NSAttributedString.Key: Any] = [
@@ -35,12 +35,11 @@ let newYorkFont = UIFont(descriptor: UIFontDescriptor.preferredFontDescriptor(wi
         style.paragraphSpacing = 4
         style.paragraphSpacingBefore = 4
         return style
-    }()
+    }(),
 ]
 
-
 @MainActor let newYorkAttributes: [NSAttributedString.Key: Any] = [
-    .font: newYorkFont
+    .font: newYorkFont,
 ]
 
 // Separate color attributes
@@ -58,7 +57,7 @@ func mergeAttributes(_ existing: [NSAttributedString.Key: Any], with new: [NSAtt
 }
 
 // Add background color attribute builder
-func monoBackgroundAttributes(for colorScheme: ColorScheme) -> [NSAttributedString.Key: Any] {
+func monoBackgroundAttributes(for _: ColorScheme) -> [NSAttributedString.Key: Any] {
     [.backgroundColor: UIColor.gray]
 }
 
@@ -72,30 +71,30 @@ enum TextColor: String, CaseIterable {
     case orange
     case yellow
     case brown
-    
+
     var color: Color {
         switch self {
-            case .primary:
-                return .primary
-            case .secondary:
-                return .secondary
-            case .red:
-                return .red
-            case .blue:
-                return .blue
-            case .green:
-                return .green
-            case .purple:
-                return .purple
-            case .orange:
-                return .orange
-            case .yellow:
-                return .yellow
-            case .brown:
-                return .brown
+        case .primary:
+            return .primary
+        case .secondary:
+            return .secondary
+        case .red:
+            return .red
+        case .blue:
+            return .blue
+        case .green:
+            return .green
+        case .purple:
+            return .purple
+        case .orange:
+            return .orange
+        case .yellow:
+            return .yellow
+        case .brown:
+            return .brown
         }
     }
-    
+
     func dynamicColor(for colorScheme: ColorScheme) -> UIColor {
         switch self {
         case .primary:
@@ -122,8 +121,8 @@ enum TextColor: String, CaseIterable {
 
 extension NSRange {
     func enumerate(_ block: (Int) -> Void) {
-        for i in 0..<self.length {
-            block(self.location + i)
+        for i in 0 ..< length {
+            block(location + i)
         }
     }
 }
